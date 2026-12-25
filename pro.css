@@ -1,0 +1,340 @@
+/* Aurora dent: спокойный дизайн в цветах логотипа (красный, серый, белый) */
+:root{--red:#e31e26;--red-dark:#bd141b;--gray:#b3b3b3;--soft:#f6f6f7;--line:#e7e7e9;--ink:#333336}
+body{color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.title{font-size:clamp(26px,3vw,38px)!important;line-height:1.2;color:var(--ink)}
+.btn,.banner-btn,.mp-slide__cta{border-radius:10px!important;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.btn-primary,.banner-btn,.mp-slide__cta{background-color:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.btn-primary:hover,.banner-btn:hover,.mp-slide__cta:hover{background-color:var(--red-dark)!important;border-color:var(--red-dark)!important}
+.header-menu .main-menu>li>a{transition:color .2s ease}
+.header-menu .main-menu>li>a:hover{color:var(--red)}
+section.service,section.advantages-about,section.rating{padding-top:40px;padding-bottom:40px}
+section.service{background:var(--soft)}
+.mp-slide,.banner__right-item,.about-banner__img-wrapper,.map iframe,.doctors img,.services-detail-textimg img{border-radius:14px}
+.banner__right-item,.mp-slide{overflow:hidden}
+.service-card,#servicesContainer>*>*:not(.service-card),.uslugi-item:not(:has(.service-card)),.contact__item,.services-detail__treatment-item{background-color:#fff;border:1px solid var(--line);border-radius:14px;transition:border-color .3s ease,box-shadow .3s ease}
+.service-card:hover,#servicesContainer>*>*:not(.service-card):hover,.services-detail__treatment-item:hover{border-color:var(--red);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.custom-input input,.cform input,.cform textarea{border-radius:10px;transition:border-color .2s ease}
+.custom-input input:focus,.cform input:focus,.cform textarea:focus{border-color:var(--red)}
+#pro-top{position:fixed;right:18px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--red);font-size:20px;cursor:pointer;z-index:998;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+#pro-top.on{opacity:1;visibility:visible}
+.pro-fade{opacity:0;transition:opacity .6s ease}
+.pro-fade.pro-in{opacity:1}
+@media(prefers-reduced-motion:reduce){.pro-fade,#pro-top{transition:none}}
+
+/* услуги: ровные карточки, вся карточка кликается */
+#servicesContainer{row-gap:20px;justify-content:center}
+#servicesContainer .service__wrapper{position:relative;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:24px 14px;margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+#servicesContainer .service__image-grid{display:flex;justify-content:center;align-items:center;height:96px;width:100%;margin:0}
+#servicesContainer .service__image-grid img{height:96px;width:auto;max-width:100%;object-fit:contain;margin:0}
+#servicesContainer h3{margin:0;font-size:clamp(15px,1.5vw,19px);line-height:1.3;overflow-wrap:anywhere}
+#servicesContainer h3 a:after{content:"";position:absolute;inset:0}
+#servicesContainer .service__wrapper:after{content:"Подробнее ›";color:var(--red);font-size:14px;margin-top:auto}
+/* кликабельные блоки рядом с баннером */
+a.banner__right-item{display:block;border:1px solid var(--line);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+a.banner__right-item:first-of-type .banner__right-desc:after{content:"Подробнее ›";display:block;margin-top:14px;color:var(--red);font-weight:700}
+#servicesContainer .service__wrapper:hover,a.banner__right-item:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 12px 26px rgba(0,0,0,.09)}
+/* кнопки и стрелки */
+.btn-primary,.btn-primary *{color:#fff!important}
+.nav-btn:hover,.itc-slider-btn:hover{background-color:var(--red)!important;color:#fff!important}
+/* врачи: без чёрных полос */
+.doctors .doctor-wrapper{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:none}
+.doctors .doctor-img{background:#7b7a7a!important;border-radius:0;padding:0;aspect-ratio:480/638;height:auto}
+.doctors .doctor-img img{display:block;width:100%!important;height:100%!important;max-width:none;max-height:none;object-fit:cover;border-radius:0}
+.doctors .doctor-content{background:#fff;text-align:center;border-top:3px solid var(--red)}
+/* стандарты качества: текст и фото в общей рамке */
+section.about-text>.content>.row{background:var(--soft);border-radius:24px;padding:clamp(18px,3vw,40px);margin:0;align-items:center;row-gap:24px}
+section.about-text .title{border-left:5px solid var(--red);padding-left:16px}
+section.about-text img.about-img{display:block;width:calc(100% - 16px);height:auto;border-radius:16px;box-shadow:16px 16px 0 var(--gray)}
+/* кнопка в шапке: белый текст */
+header .btn,header [class*="btn"],header [class*="callback"],header [class*="collback"],header .btn *,header [class*="callback"] *,header [class*="collback"] *{color:#fff!important}
+.doctors .doctor-wrapper{margin-bottom:4px}
+
+/* соцсети: вместо синей полосы значки в строке меню */
+.pc-header .topline{display:none!important}
+.header-menu .content{position:relative}
+.pro-soc{position:absolute;right:15px;top:50%;transform:translateY(-50%);display:flex;gap:10px}
+.pro-soc a{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%}
+.pro-soc a:hover{border-color:var(--red)}
+.pro-soc img,.pro-soc svg{width:20px!important;height:20px!important;margin:0!important}
+/* услуги 3 + 3 */
+@media(min-width:768px){#servicesContainer>*{flex:0 0 33.3333%!important;max-width:33.3333%!important}}
+/* блок «Профессиональная забота» */
+.about-banner__wrapper{background:#fff!important;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:20px;padding:clamp(18px,3vw,40px)!important;overflow:hidden}
+.about-banner__wrapper .row{align-items:center;row-gap:20px}
+.about-banner__content,.about-banner__content *{color:var(--ink)!important}
+.about-banner__img-wrapper{position:static!important;height:auto!important;padding-top:0!important;padding-bottom:0!important}
+.about-banner__img-wrapper img{position:static!important;display:block;width:100%!important;height:auto!important;max-height:440px;object-fit:cover;border-radius:14px}
+/* фото в разделах «О компании»: рамка и умеренная высота */
+.about-text .about-img img,.about-text img.about-img{display:block;box-sizing:border-box;width:100%!important;max-width:520px;height:440px!important;margin:0 auto;object-fit:cover;object-position:center top;padding:8px;background:#fff;border:1px solid var(--line);border-bottom:4px solid var(--red);border-radius:20px;box-shadow:none}
+/* слайдеры с фото */
+.advantages-about__wrapper{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.vk-slider .vk-slider__item img,.certificate .itc-slider-item img{box-sizing:border-box;padding:6px;background:#fff;border:1px solid var(--line);border-radius:18px;object-fit:cover}
+.vk-slider .vk-slider__item img{aspect-ratio:4/5}
+.header-row__btn.js__contacts-tab,.header-row__btn.js__contacts-tab *{color:var(--ink)!important}
+
+/* фото целиком, без обрезки: рамка повторяет форму снимка */
+.about-text .about-img img,.about-text img.about-img{width:auto!important;max-width:100%!important;height:auto!important;max-height:560px;object-fit:contain;padding:0;border:0;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.14)}
+.about-banner__img-wrapper img{max-height:none;height:auto!important;object-fit:contain}
+section.about-text>.content>.row{margin-bottom:24px}
+/* стрелки слайдеров */
+.itc-slider-btn{box-sizing:border-box;width:48px!important;height:48px!important;border-radius:50%!important;background-color:#fff!important;border:1px solid var(--line)!important;box-shadow:0 6px 18px rgba(0,0,0,.16);color:var(--red)!important;transition:background-color .25s}
+.itc-slider-btn:hover{background-color:var(--red)!important}
+.itc-slider-btn:hover,.itc-slider-btn:hover *{color:#fff!important}
+.banner .itc-slider-btn{bottom:14px;top:auto}
+.banner .itc-slider-btn-prev{left:14px}
+.banner .itc-slider-btn-next{right:14px}
+/* перелив на красных кнопках при наведении */
+.btn-primary,.mp-slide__cta{background-image:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%)!important;background-size:250% 100%!important;background-position:120% 0!important;transition:background-position .7s ease,background-color .25s}
+.btn-primary:hover,.mp-slide__cta:hover{background-position:-20% 0!important}
+/* мягкие пятна цвета логотипа за услугами, стеклянные карточки */
+section.service{background:radial-gradient(520px 340px at 8% 15%,rgba(227,30,38,.11),transparent 70%),radial-gradient(560px 380px at 92% 85%,rgba(150,150,150,.22),transparent 70%),var(--soft)}
+#servicesContainer .service__wrapper{background:rgba(255,255,255,.72);backdrop-filter:blur(8px)}
+@media(max-width:767px){.about-banner__content,.about-banner__wrapper .row>*{min-width:0;padding-left:0!important;padding-right:0!important}.about-banner__content :is(h1,h2,h3,.title){font-size:clamp(20px,6.4vw,28px)!important;line-height:1.2;overflow-wrap:break-word}.about-banner__wrapper .row{margin-left:0;margin-right:0}}
+
+/* фон с переливом на всю страницу */
+:root{--bg:#fff;--card:rgba(255,255,255,.82);color-scheme:only light}
+html{background:var(--bg)}
+body{background:transparent!important}
+body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(38% 34% at 22% 28%,rgba(227,30,38,.13),transparent 70%),radial-gradient(40% 38% at 80% 70%,rgba(150,150,165,.24),transparent 70%),radial-gradient(30% 30% at 75% 18%,rgba(227,30,38,.07),transparent 70%);animation:pro-flow 18s ease-in-out infinite alternate}
+@keyframes pro-flow{to{transform:translate(9%,7%) scale(1.12)}}
+section.service,section.about-text>.content>.row{background:transparent}
+section.about-text>.content>.row{background:var(--card)}
+#pro-theme{position:fixed;left:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:999;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+/* тёмная тема */
+html.dark{--bg:#17171a;--card:rgba(36,36,41,.86);--soft:#222227;--line:#38383f;--ink:#ececef;color-scheme:dark}
+html.dark :is(.pc-header,.header,header,.header-row,.header-menu,.mobile-header,.header-mobile,.mob-header,section,main,.breadcrumbs){background-color:transparent!important}
+html.dark :is(.pc-header,.mobile-header,.header-mobile,.mob-header,.header-menu .main-menu ul,.mobile-menu,.popup,.modal){background-color:#1d1d21!important}
+html.dark :is(h1,h2,h3,h4,h5,p,li,span,label,td,th,strong,a,.title,.header-row__time,.doctor-content *,.rating *,.breadcrumbs *){color:var(--ink)!important}
+html.dark :is(#servicesContainer .service__wrapper,.about-banner__wrapper,.doctors .doctor-wrapper,.doctors .doctor-content,a.banner__right-item,.uslugi-item,.service-card,.service__wrapper,.contact__item,.contacts__info,.services-detail__treatment-item,.services-detail-rating__item,.certificate__item,.accordion__item,.pro-soc a){background:var(--card)!important;border-color:var(--line)}
+html.dark :is(header,.header-row,.header-menu){border-color:var(--line)!important}
+html.dark :is(input,textarea,select){background:#26262b!important;color:var(--ink)!important;border-color:var(--line)!important}
+html.dark .advantages-about__wrapper :is(h3,p){color:inherit!important}
+html.dark .advantages-about__wrapper:not([style*="#CA1943"]){filter:brightness(.55) saturate(.9)}
+html.dark .advantages-about__wrapper:not([style*="#CA1943"]) :is(h3,p){color:#fff!important}
+html.dark :is(.btn,.banner-btn,.mp-slide__cta,.btn *,.mp-slide__cta *){color:#fff!important}
+html.dark .mp-slide :is(h2,h3,p,div:not(.mp-slide__cta)){color:#1d1d21!important}
+html.dark #servicesContainer .service__wrapper:after,html.dark .banner__right-desc:after{color:#ff5a60}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+html.dark .advantages-about__wrapper:not([style*="#CA1943"]){filter:none;background:#2a2a30!important}
+html.dark .btn-light{background:#2b2b31!important;border-color:var(--line)!important;color:#fff!important}
+html.dark :is(.service-card__icon,.header-search,.leftmenu){background:#2a2a30!important}
+html.dark .services-detail__treatment-item :not(.btn):not(img):not(.btn *){background-color:transparent!important}
+html.dark .services-detail__treatment-item>*:first-child{background-color:#2a2a30!important}
+html.dark .services-detail :is(p,div,li,span){color:var(--ink)!important;opacity:1}
+html.dark .about-us__partner-logo{background:#fff;border-radius:8px}
+html.dark .services-detail__treatment-item-img{background:#2a2a30!important}
+html.dark .header-content{background:#1d1d21!important;border-color:var(--line)!important;box-shadow:0 1px 0 var(--line)}
+html.dark :is(.header-row__time,.header-row__btn.js__contacts-tab) svg{filter:invert(1) brightness(1.4)}
+html.dark .mob-header :is(.hamburger,[class*="burger"],.mobile-menu-toggle){filter:invert(1)}
+html.dark .mobile-menu,html.dark .mobile-menu *{border-color:var(--line)!important}
+html.dark .mobile-menu [class*="close"]{background:var(--red)!important;color:#fff!important;opacity:1}
+html.dark .mobile-menu [class*="close"] *{stroke:#fff}
+html.dark .mob-header{border-color:var(--line)!important}
+
+/* этапы: отступы и фото одной высоты */
+.services-detail__treatment-item{padding:12px!important;overflow:hidden;box-sizing:border-box}
+.services-detail__treatment-item-img{height:240px!important;border-radius:12px;overflow:hidden}
+.services-detail__treatment-item-img img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.services-detail__treatment-item :is(h3,p){padding:0 6px}
+.contact__item{padding:18px!important}
+/* лицензии */
+.certificate .itc-slider-item img{padding:14px;box-shadow:0 8px 22px rgba(0,0,0,.08);width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+/* видео в карточке */
+.video-section__video video{width:100%!important;max-width:340px;height:auto!important;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:#000;border:6px solid #fff;box-shadow:0 18px 44px rgba(0,0,0,.18)}
+/* форма записи: светлая, с красным акцентом */
+section.black-form .black-form__wrapper,section.black-form{background:transparent!important}
+section.black-form .content>*{background:var(--card)!important;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.07)}
+section.black-form :is(h2,h3,p,a,span,div){color:var(--ink)!important}
+section.black-form :is(input){border:1px solid var(--line)!important}
+section.black-form :is(button,.btn,button *){color:#fff!important}
+/* стрелки не прыгают */
+/* шапка: одинаковая вверху и при прокрутке, выезжает плавно */
+.pc-header,html.dark .pc-header{background:transparent!important}
+.header-content,html.dark .header-content{background:transparent!important}
+header.active .header-content{background:rgba(255,255,255,.86)!important;backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.08);animation:pro-down .45s ease both}
+html.dark header.active .header-content{background:rgba(29,29,33,.86)!important}
+@keyframes pro-down{from{transform:translateY(-100%)}to{transform:none}}
+/* чуть больше красного в фоне */
+body:before{background:radial-gradient(42% 38% at 20% 28%,rgba(227,30,38,.19),transparent 70%),radial-gradient(40% 38% at 82% 72%,rgba(227,30,38,.10),transparent 70%),radial-gradient(34% 34% at 78% 18%,rgba(150,150,165,.18),transparent 70%)}
+@media(prefers-reduced-motion:reduce){header.active .header-content{animation:none}}
+.certificate .awards__img{height:auto!important;aspect-ratio:5/7;background-size:cover!important;background-position:center!important;background-color:#fff;background-repeat:no-repeat;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.1);transition:box-shadow .3s,border-color .3s;cursor:pointer}
+.certificate .awards__img:hover{border-color:var(--red);box-shadow:0 14px 30px rgba(227,30,38,.18)}
+.certificate .awards-wrapper{padding:10px 4px 26px;background:transparent;border:0}
+
+/* этапы: одинаковые колонки, фото во всю ширину */
+.services-detail__treatment-row{align-items:stretch}
+.services-detail__treatment-item{display:flex;flex-direction:column;height:auto!important}
+.services-detail__treatment-item-img{width:100%!important;height:260px!important;flex:none;display:flex;align-items:center;justify-content:center}
+.services-detail__treatment-item-img>*:not(button){width:100%!important;height:100%!important;max-width:none!important}
+.services-detail__treatment-item-img img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important}
+.services-detail__treatment-item :is(h3,p){margin-left:0!important;margin-right:0!important;padding:0 6px!important}
+.services-detail__treatment-item :is(a.btn,button.btn):last-child{margin:auto 6px 4px!important;align-self:flex-start}
+/* услуги: без двойной подложки */
+.uslugi-list{row-gap:20px}
+.uslugi-item,html.dark .uslugi-item{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important}
+.uslugi-item .service-card{height:100%;box-sizing:border-box;margin:0}
+/* контакты: блок и карта одной высоты */
+.contacts__wrapper{align-items:stretch}
+.contacts__wrapper>.col-md-6{display:flex;flex-direction:column}
+.contacts__wrapper .contact__item.active{flex:1;box-sizing:border-box}
+/* страницы отдельных направлений */
+.pro-page{max-width:760px;margin:24px auto 60px;padding:clamp(22px,4vw,44px);background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:22px}
+.pro-page h1{margin-top:0}
+.pro-page a{display:inline-block;margin:10px 10px 0 0;padding:13px 24px;border-radius:10px;background:var(--red);color:#fff!important;text-decoration:none}
+html.dark .uslugi-item:not(#x),.uslugi-item:not(#x){background:transparent!important;border:0!important}
+.services-detail__treatment-item-img+*{margin-top:10px!important}
+img[src$="advantages_02.webp"]{display:none}
+
+/* меньше одинаковых карточек */
+@media(min-width:900px){
+#servicesContainer{display:grid!important;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(210px,auto);gap:16px;margin:0}
+#servicesContainer>*{max-width:none!important;width:auto!important;padding:0!important;margin:0}
+#servicesContainer>*:first-child{grid-area:span 2/span 2}
+#servicesContainer>*:last-child{grid-column:1/-1}
+#servicesContainer>*:first-child .service__image-grid,#servicesContainer>*:first-child img{height:220px!important}
+#servicesContainer>*:first-child .service__wrapper{justify-content:center}
+#servicesContainer>*:first-child h3{font-size:30px}
+#servicesContainer>*:last-child .service__wrapper{flex-direction:row;justify-content:flex-start;gap:28px;padding:20px 36px;min-height:0}
+#servicesContainer>*:last-child .service__image-grid{width:110px}
+#servicesContainer>*:last-child .service__wrapper:after{margin:0 0 0 auto}
+}
+html #servicesContainer>*:first-child .service__wrapper:not(#x){background:linear-gradient(145deg,#e31e26,#9d1016)!important}
+#servicesContainer>*:first-child :is(h3,h3 a,.service__wrapper:after),#servicesContainer>*:first-child .service__wrapper:after{color:#fff!important}
+/* разделы о клинике: журнальная вёрстка с номерами */
+section.about-text{counter-increment:pro-part}
+body{counter-reset:pro-part}
+section.about-text>.content>.row:not(#x){background:transparent!important;padding:28px 0;border-radius:0;border-top:1px solid var(--line)}
+section.about-text .title{border:0;padding:0}
+section.about-text .title:before{content:"0" counter(pro-part);display:block;font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--red);margin-bottom:10px}
+/* этапы: линия с номерами вместо карточек */
+.services-detail__treatment-row{counter-reset:pro-step}
+.services-detail__treatment-item:not(#x){background:transparent!important;border:0!important;border-top:2px solid var(--red)!important;border-radius:0;box-shadow:none!important;transform:none!important;position:relative;padding-top:34px!important;counter-increment:pro-step}
+.services-detail__treatment-item:before{content:counter(pro-step);position:absolute;top:-19px;left:0;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.services-detail__treatment-row{padding-top:20px}
+/* направления: список строками */
+@media(min-width:900px){
+.uslugi-list>.uslugi-item{flex:0 0 50%!important;max-width:50%!important}
+.uslugi-item .service-card:not(#x){display:grid!important;grid-template-columns:64px 1fr;column-gap:18px;align-content:start;background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0;box-shadow:none!important;transform:none!important}
+.uslugi-item .service-card>*{grid-column:2}
+.uslugi-item .service-card>.service-card__icon{grid-column:1;grid-row:1/span 3}
+.uslugi-item .service-card:hover{border-bottom-color:var(--red)!important}
+}
+.services-detail__treatment-item:not(#x){overflow:visible}
+section.about-text{counter-increment:none}
+section.about-text>.content>.row{counter-increment:pro-part}
+section.about-text .title~.title:before{content:none}
+section.about-text .title~.title{font-size:22px!important}
+/* кнопка в шапке: ровный текст */
+.header-content [class*="btn"]:not(#x){display:inline-flex!important;align-items:center;justify-content:center;height:52px;min-height:0;padding:0 26px!important;line-height:1!important;white-space:nowrap;border-radius:12px!important;box-sizing:border-box}
+.header-content .header-row__btn.js__contacts-tab:not(#x){padding:0!important;height:auto}
+/* окна заявок */
+.pro-modal{width:min(400px,calc(100% - 32px));box-sizing:border-box;border:0;border-top:4px solid var(--red);border-radius:18px;padding:26px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.pro-modal::backdrop{background:rgba(0,0,0,.55)}
+.pro-modal form{display:flex;flex-direction:column;gap:12px}
+.pro-modal h3{margin:0}
+.pro-modal input,.pro-modal textarea{box-sizing:border-box;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.pro-modal input[type=submit]{background:var(--red);color:#fff;border:0;cursor:pointer;font-weight:700}
+.pro-modal button{align-self:flex-end;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer;line-height:1;margin:-10px -8px -20px 0}
+.map iframe,.contacts iframe{width:100%;border:0;min-height:420px}
+
+/* ===== телефон ===== */
+.pro-bar{display:none}
+@media(max-width:767px){
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.title,h1{font-size:26px!important}
+section{padding-top:20px!important;padding-bottom:20px!important}
+/* баннер с фото */
+.mp-slide--photo:not(#x){display:flex!important;flex-direction:column;height:100%!important;overflow:hidden}
+.mp-slide--photo .mp-slide__body{position:static!important;width:100%!important;max-width:none!important;padding:22px 20px 0!important;box-sizing:border-box}
+.mp-slide--photo img.mp-slide__photo{display:block!important;position:static!important;width:100%!important;height:250px!important;object-fit:contain!important;object-position:bottom;margin-top:auto;opacity:1!important}
+.mp-slide__title{font-size:24px!important}
+.banner .itc-slider-btn{width:40px!important;height:40px!important}
+/* услуги на главной */
+#servicesContainer>*:first-child{flex:0 0 100%!important;max-width:100%!important}
+#servicesContainer .service__wrapper{padding:16px 10px;gap:8px}
+#servicesContainer .service__image-grid,#servicesContainer .service__image-grid img{height:72px!important}
+/* страница услуг: список в одну колонку */
+.uslugi-list>.uslugi-item{flex:0 0 100%!important;max-width:100%!important}
+.uslugi-item .service-card:not(#x){display:grid!important;grid-template-columns:56px 1fr;column-gap:14px;padding:16px!important;border:1px solid var(--line)!important;border-radius:16px;background:var(--card)!important}
+.uslugi-item .service-card>*{grid-column:2}
+.uslugi-item .service-card>.service-card__icon{grid-column:1;grid-row:1/span 3;width:56px;height:56px}
+.uslugi-list{row-gap:12px}
+/* врачи и фото компактнее */
+.doctors .doctor-img{aspect-ratio:4/5!important}
+.doctors .doctor-wrapper{max-width:300px;margin:0 auto 4px}
+section.about-text>.content>.row{padding:18px 0;row-gap:14px;margin-bottom:0}
+section.about-text .title:before{font-size:40px}
+.about-text .about-img img,.about-text img.about-img{width:100%!important;height:auto!important;max-height:380px;object-fit:cover!important;object-position:center bottom}
+/* этапы: вертикальная линия */
+.services-detail__treatment-row{display:flex!important;flex-direction:column;gap:0;padding-top:0}
+.services-detail__treatment-item:not(#x){border:0!important;border-left:2px solid var(--red)!important;margin:0 0 0 18px!important;width:auto!important;max-width:none!important;padding:0 0 26px 30px!important;flex:none}
+.services-detail__treatment-item:before{top:0;left:-19px}
+.services-detail__treatment-item-img{height:200px!important}
+.services-detail__treatment-item:first-child .services-detail__treatment-item-img{display:none}
+.services-detail__treatment-item :is(h3,p){padding:0!important}
+/* нижняя панель */
+.pro-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:998;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.pro-bar a{flex:1;display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none}
+.pro-bar a+a{background:#1f8f4e}
+#pro-theme{left:auto;right:12px;width:44px;padding:0;font-size:0;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+#pro-theme:first-letter{font-size:18px}
+#pro-theme{display:block}
+#pro-top{right:12px;bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:767px){
+.mp-slide--photo img.mp-slide__photo:not(#x){height:320px!important;object-fit:cover!important;object-position:right top;margin:auto 0 0!important;border-radius:0}
+.banner .itc-slider-btn{bottom:10px}
+.pro-bar{padding-right:68px}
+#pro-theme{bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px;height:46px;box-shadow:none;border-radius:12px}
+#pro-top{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:767px){
+.banner .mp-slide--photo:not(#x){padding:0!important;height:auto!important;min-height:0!important}
+.banner .itc-slider,.banner .itc-slider-wrapper,.banner .itc-slider-items,.banner .itc-slider-item,.banner .col-lg-9{height:auto!important;min-height:0!important}
+.banner .itc-slider-items{align-items:stretch}
+.banner .mp-slide--photo:not(#x){height:100%!important}
+}
+.pro-wide{max-width:1100px}
+.pro-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.pro-intro img{width:100%;max-height:460px;object-fit:cover;object-position:top;border-radius:18px}
+.pro-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.pro-steps li{counter-increment:s;border-top:2px solid var(--red);padding-top:12px;font-weight:700}
+.pro-steps li:before{content:counter(s);display:block;color:var(--red);font-size:30px}
+iframe[src*="2gis"],.map iframe{display:block;width:100%!important;max-width:100%;height:460px;border:0;border-radius:16px}
+.pro-gis{display:inline-block;margin-top:12px;padding:12px 22px;border-radius:10px;background:var(--red);color:#fff!important}
+@media(max-width:767px){
+.pro-page{margin:12px 0 32px;padding:18px}
+.pro-intro{grid-template-columns:1fr}.pro-intro img{max-height:340px}
+.pro-steps{grid-template-columns:1fr 1fr}
+/* баннер: фото плавно переходит в фон */
+.banner img.mp-slide__photo:not(#x){-webkit-mask-image:linear-gradient(transparent,#000 35%)!important;mask-image:linear-gradient(transparent,#000 35%)!important;margin-top:-30px!important}
+.banner .mp-slide--photo:before,.banner .mp-slide--photo:after{display:none!important}
+.banner .mp-slide__body{position:relative!important;z-index:1}
+}
+@media(max-width:767px){.banner .mp-slide--photo:not(#x),.banner .mp-slide__body{background:#b7c6da!important}.banner .mp-slide__body{background:transparent!important}}
+/* карта во всю ширину */
+section.map .content>*:not(.page-header):not(h2),section.map div:has(>iframe[src*="2gis"]){width:100%!important;max-width:100%!important;flex:0 0 100%!important;box-sizing:border-box}
+section.map iframe[src*="2gis"]:not(#x){min-width:0}
+/* галерея 3×3 и свой просмотр */
+.pro-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(8px,1.6vw,20px)!important;max-width:960px;margin:0 auto!important;padding:0 12px!important;box-sizing:border-box;transform:none!important;width:100%!important}
+.pro-grid>.vk-slider__item{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;flex:none!important;cursor:zoom-in}
+.pro-grid>.vk-slider__item img{display:block;width:100%!important;height:auto!important;aspect-ratio:3/4;object-fit:cover;padding:0!important;border:0!important;border-radius:clamp(8px,1.4vw,16px);transition:filter .25s}
+.pro-grid>.vk-slider__item:hover img{filter:brightness(1.1)}
+.pro-view{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(12,12,14,.96);color:#fff}
+.pro-view img{position:absolute;inset:64px 0 80px;margin:auto;max-width:94vw;max-height:calc(100dvh - 144px)}
+.pro-view button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}
+.pro-view .x{top:12px;right:12px}.pro-view .l{bottom:18px;left:calc(50% - 110px)}.pro-view .r{bottom:18px;right:calc(50% - 110px)}
+.pro-view span{position:absolute;bottom:31px;left:0;right:0;text-align:center;pointer-events:none}
+/* карта: ни одна коробка не режет её по старым размерам */
+#map,div:has(>iframe[src*="2gis"]){width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important}
+.pro-mapbox{width:100%;overflow:hidden;border-radius:16px}
+.pro-mapbox>iframe{transform-origin:0 0}
+@media(max-width:767px){
+.map iframe,.contacts iframe,section.map iframe{width:100%!important;height:420px!important;min-height:0!important;border:0;border-radius:16px}
+.pro-gis{display:block;text-align:center}
+}
+.pro-dg{width:100%;height:420px;border-radius:16px;overflow:hidden;position:relative;z-index:0}
+.map iframe,.contacts iframe{display:block;width:100%!important;height:460px!important;border:0;border-radius:16px}
+@media(max-width:767px){.map iframe,.contacts iframe{height:420px!important}}
